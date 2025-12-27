@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AQI Prediction</title>
+</head>
+<body>
+    <h1>AQI Prediction System</h1>
+    <form action="/predict" method="POST">
+        <label>Select City:</label>
+        <select name="city">
+            {% for c in cities %}
+            <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <h3>OR Enter Pollutant Values Manually:</h3>
+        <label>PM2.5:</label> <input type="text" name="pm25"><br><br>
+        <label>PM10:</label> <input type="text" name="pm10"><br><br>
+        <label>NO2:</label> <input type="text" name="no2"><br><br>
+        <label>CO:</label> <input type="text" name="co"><br><br>
+
+        <button type="submit">Predict AQI</button>
+    </form>
+</body>
+</html>
